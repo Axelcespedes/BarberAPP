@@ -21,6 +21,11 @@ class AdminServiciosPageModel
   FocusNode? txtDuracionFocusNode;
   TextEditingController? txtDuracionTextController;
   String? Function(BuildContext, String?)? txtDuracionTextControllerValidator;
+  bool isDataUploading_uploadData9kp = false;
+  FFUploadedFile uploadedLocalFile_uploadData9kp =
+      FFUploadedFile(bytes: Uint8List.fromList([]), originalFilename: '');
+  String uploadedFileUrl_uploadData9kp = '';
+
   Stream<List<ServiciosRow>>? listViewSupabaseStream;
   // Models for ServicioAdminItem dynamic component.
   late FlutterFlowDynamicModels<ServicioAdminItemModel> servicioAdminItemModels;

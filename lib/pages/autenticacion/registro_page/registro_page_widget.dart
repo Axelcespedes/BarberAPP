@@ -658,7 +658,6 @@ class _RegistroPageWidgetState extends State<RegistroPageWidget> {
                         await ProfilesTable().update(
                           data: {
                             'nombre': _model.txtNombreTextController.text,
-                            'rol': 'cliente',
                           },
                           matchingRows: (rows) => rows.eqOrNull(
                             'id',

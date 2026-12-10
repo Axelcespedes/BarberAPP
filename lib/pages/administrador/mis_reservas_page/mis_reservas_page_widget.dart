@@ -217,7 +217,18 @@ class _MisReservasPageWidgetState extends State<MisReservasPageWidget> {
                                                         .bodyMedium
                                                         .fontStyle,
                                               ),
-                                              color: Color(0xFF24A9E6),
+                                              color: () {
+                                                if (listViewCitasRow.estado ==
+                                                    'confirmada') {
+                                                  return Color(0xFF2E7D32);
+                                                } else if (listViewCitasRow
+                                                        .estado ==
+                                                    'pendiente') {
+                                                  return Color(0xFFE65100);
+                                                } else {
+                                                  return Color(0xFF546E7A);
+                                                }
+                                              }(),
                                               letterSpacing: 0.0,
                                               fontWeight:
                                                   FlutterFlowTheme.of(context)

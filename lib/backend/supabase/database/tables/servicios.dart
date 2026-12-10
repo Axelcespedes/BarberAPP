@@ -34,4 +34,7 @@ class ServiciosRow extends SupabaseDataRow {
 
   DateTime? get createdAt => getField<DateTime>('created_at');
   set createdAt(DateTime? value) => setField<DateTime>('created_at', value);
+
+  String? get imagen => getField<String>('imagen');
+  set imagen(String? value) => setField<String>('imagen', value);
 }
