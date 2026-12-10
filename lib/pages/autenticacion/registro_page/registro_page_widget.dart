@@ -455,8 +455,13 @@ class _RegistroPageWidgetState extends State<RegistroPageWidget> {
                           contentPadding: EdgeInsets.all(12.0),
                           suffixIcon: InkWell(
                             onTap: () async {
-                              safeSetState(() => _model.txtPasswordVisibility =
-                                  !_model.txtPasswordVisibility);
+                              await ffTogglePasswordVisibility(
+                                _model.txtPasswordFocusNode,
+                                _model.txtPasswordTextController,
+                                () => safeSetState(() =>
+                                    _model.txtPasswordVisibility =
+                                        !_model.txtPasswordVisibility),
+                              );
                             },
                             focusNode:
                                 _model.txtPasswordPasswordVisibilityFocusNode
@@ -579,8 +584,13 @@ class _RegistroPageWidgetState extends State<RegistroPageWidget> {
                           contentPadding: EdgeInsets.all(12.0),
                           suffixIcon: InkWell(
                             onTap: () async {
-                              safeSetState(() => _model.txtConfirmarVisibility =
-                                  !_model.txtConfirmarVisibility);
+                              await ffTogglePasswordVisibility(
+                                _model.txtConfirmarFocusNode,
+                                _model.txtConfirmarTextController,
+                                () => safeSetState(() =>
+                                    _model.txtConfirmarVisibility =
+                                        !_model.txtConfirmarVisibility),
+                              );
                             },
                             focusNode:
                                 _model.txtConfirmarPasswordVisibilityFocusNode
@@ -648,6 +658,7 @@ class _RegistroPageWidgetState extends State<RegistroPageWidget> {
                         await ProfilesTable().update(
                           data: {
                             'nombre': _model.txtNombreTextController.text,
+                            'rol': 'cliente',
                           },
                           matchingRows: (rows) => rows.eqOrNull(
                             'id',

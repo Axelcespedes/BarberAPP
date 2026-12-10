@@ -108,11 +108,6 @@ GoRouter createRouter(AppStateNotifier appStateNotifier) => GoRouter(
           builder: (context, params) => LoginPageWidget(),
         ),
         FFRoute(
-          name: RecuperarPasswordPageWidget.routeName,
-          path: RecuperarPasswordPageWidget.routePath,
-          builder: (context, params) => RecuperarPasswordPageWidget(),
-        ),
-        FFRoute(
           name: AdminServiciosPageWidget.routeName,
           path: AdminServiciosPageWidget.routePath,
           builder: (context, params) => AdminServiciosPageWidget(),
@@ -126,6 +121,26 @@ GoRouter createRouter(AppStateNotifier appStateNotifier) => GoRouter(
           name: AgendarCitaPageWidget.routeName,
           path: AgendarCitaPageWidget.routePath,
           builder: (context, params) => AgendarCitaPageWidget(),
+        ),
+        FFRoute(
+          name: CitasBarberoPageWidget.routeName,
+          path: CitasBarberoPageWidget.routePath,
+          builder: (context, params) => CitasBarberoPageWidget(),
+        ),
+        FFRoute(
+          name: MisReservasPageWidget.routeName,
+          path: MisReservasPageWidget.routePath,
+          builder: (context, params) => MisReservasPageWidget(),
+        ),
+        FFRoute(
+          name: UbicacionWidget.routeName,
+          path: UbicacionWidget.routePath,
+          builder: (context, params) => UbicacionWidget(),
+        ),
+        FFRoute(
+          name: CatalogoPageWidget.routeName,
+          path: CatalogoPageWidget.routePath,
+          builder: (context, params) => CatalogoPageWidget(),
         )
       ].map((r) => r.toRoute(appStateNotifier)).toList(),
     );
