@@ -342,8 +342,13 @@ class _LoginPageWidgetState extends State<LoginPageWidget> {
                           hoverColor: FlutterFlowTheme.of(context).primaryText,
                           suffixIcon: InkWell(
                             onTap: () async {
-                              safeSetState(() => _model.txtPasswordVisibility =
-                                  !_model.txtPasswordVisibility);
+                              await ffTogglePasswordVisibility(
+                                _model.txtPasswordFocusNode,
+                                _model.txtPasswordTextController,
+                                () => safeSetState(() =>
+                                    _model.txtPasswordVisibility =
+                                        !_model.txtPasswordVisibility),
+                              );
                             },
                             focusNode:
                                 _model.txtPasswordPasswordVisibilityFocusNode
@@ -380,52 +385,6 @@ class _LoginPageWidgetState extends State<LoginPageWidget> {
                             .asValidator(context),
                       ),
                     ),
-                  ),
-                  Row(
-                    mainAxisSize: MainAxisSize.max,
-                    mainAxisAlignment: (FFMainAxisAlignment.end).flutterValue,
-                    children: [
-                      FFButtonWidget(
-                        onPressed: () {
-                          print('btnRecuperarPassword pressed ...');
-                        },
-                        text: '¿Olvidaste tu contraseña?',
-                        options: FFButtonOptions(
-                          width: 210.0,
-                          height: 36.0,
-                          padding: EdgeInsetsDirectional.fromSTEB(
-                              16.0, 0.0, 16.0, 0.0),
-                          iconPadding: EdgeInsetsDirectional.fromSTEB(
-                              0.0, 0.0, 0.0, 0.0),
-                          color: Color(0xFFF2F5F9),
-                          textStyle:
-                              FlutterFlowTheme.of(context).titleSmall.override(
-                                    font: GoogleFonts.poppins(
-                                      fontWeight: FlutterFlowTheme.of(context)
-                                          .titleSmall
-                                          .fontWeight,
-                                      fontStyle: FlutterFlowTheme.of(context)
-                                          .titleSmall
-                                          .fontStyle,
-                                    ),
-                                    color: Color(0xFF24A9E6),
-                                    fontSize: 13.0,
-                                    letterSpacing: 0.0,
-                                    fontWeight: FlutterFlowTheme.of(context)
-                                        .titleSmall
-                                        .fontWeight,
-                                    fontStyle: FlutterFlowTheme.of(context)
-                                        .titleSmall
-                                        .fontStyle,
-                                  ),
-                          elevation: 0.0,
-                          borderSide: BorderSide(
-                            color: Color(0xFFF2F5F9),
-                          ),
-                          borderRadius: BorderRadius.circular(8.0),
-                        ),
-                      ),
-                    ],
                   ),
                   Padding(
                     padding:

@@ -1,12 +1,47 @@
+import '/backend/supabase/supabase.dart';
+import '/components/servicio_admin_item_widget.dart';
 import '/flutter_flow/flutter_flow_util.dart';
+import '/index.dart';
 import 'admin_servicios_page_widget.dart' show AdminServiciosPageWidget;
 import 'package:flutter/material.dart';
 
 class AdminServiciosPageModel
     extends FlutterFlowModel<AdminServiciosPageWidget> {
-  @override
-  void initState(BuildContext context) {}
+  ///  State fields for stateful widgets in this page.
+
+  // State field(s) for txtNombre widget.
+  FocusNode? txtNombreFocusNode;
+  TextEditingController? txtNombreTextController;
+  String? Function(BuildContext, String?)? txtNombreTextControllerValidator;
+  // State field(s) for txtPrecio widget.
+  FocusNode? txtPrecioFocusNode;
+  TextEditingController? txtPrecioTextController;
+  String? Function(BuildContext, String?)? txtPrecioTextControllerValidator;
+  // State field(s) for txtDuracion widget.
+  FocusNode? txtDuracionFocusNode;
+  TextEditingController? txtDuracionTextController;
+  String? Function(BuildContext, String?)? txtDuracionTextControllerValidator;
+  Stream<List<ServiciosRow>>? listViewSupabaseStream;
+  // Models for ServicioAdminItem dynamic component.
+  late FlutterFlowDynamicModels<ServicioAdminItemModel> servicioAdminItemModels;
 
   @override
-  void dispose() {}
+  void initState(BuildContext context) {
+    servicioAdminItemModels =
+        FlutterFlowDynamicModels(() => ServicioAdminItemModel());
+  }
+
+  @override
+  void dispose() {
+    txtNombreFocusNode?.dispose();
+    txtNombreTextController?.dispose();
+
+    txtPrecioFocusNode?.dispose();
+    txtPrecioTextController?.dispose();
+
+    txtDuracionFocusNode?.dispose();
+    txtDuracionTextController?.dispose();
+
+    servicioAdminItemModels.dispose();
+  }
 }
